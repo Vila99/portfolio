@@ -13,7 +13,7 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vercel
 Todo el contenido está en `content/` (experiencia, formación, proyectos, skills, certificados) y los textos de la interfaz en `i18n/dictionaries/`. Cada texto tiene versión `es` y `en`.
 
 - Nuevo proyecto: añade un objeto a `content/projects.ts` y su captura en `public/projects/`.
-- Nuevo CV: sustituye `public/cv/guillem-vila-cv-es.pdf` y `-en.pdf`.
+- CV: edita `cv/cv.html` y ejecuta `npm run cv` (genera `public/cv/guillem-vila-cv-{es,en}.pdf`, A4 de una página).
 
 ## Desarrollo
 

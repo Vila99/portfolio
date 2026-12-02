@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- CV source. Build the PDFs with: npm run cv  (writes public/cv/guillem-vila-cv-{es,en}.pdf) -->
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Guillem Vila — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --fg: #0a0a0a; --muted: #4a4a4a; --line: #dcdcdc; --accent: #6b4fa0; }
+  html, body { background: #fff; }
+  body { width: 210mm; height: 297mm; overflow: hidden; padding: 13mm 15mm 11mm; color: var(--fg); font: 300 9.2pt/1.45 Poppins, system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 5mm; border-bottom: 2px solid var(--fg); }
+  h1 { font-size: 28pt; font-weight: 500; line-height: 1; letter-spacing: -0.5pt; text-transform: uppercase; }
+  .role { margin-top: 2.5mm; font-size: 12pt; font-weight: 400; }
+  .role span { color: var(--accent); }
+  .logo { font-size: 10pt; font-weight: 500; text-align: right; }
+  .logo small { display: block; margin-top: 1.5mm; font-size: 7.5pt; font-weight: 400; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: 62mm 1fr; gap: 8mm; padding-top: 6.5mm; }
+  section + section { margin-top: 5mm; }
+  h2 { display: flex; align-items: baseline; gap: 2.5mm; margin-bottom: 3mm; font-size: 10.5pt; font-weight: 500; letter-spacing: 0.4pt; text-transform: uppercase; }
+  h2 .mono { font-size: 7pt; font-weight: 400; color: var(--accent); letter-spacing: 0; }
+
+  .contact li { list-style: none; display: grid; grid-template-columns: 14mm 1fr; margin-bottom: 1.3mm; font-size: 8.4pt; white-space: nowrap; }
+  .contact li .mono { font-size: 7pt; color: var(--muted); padding-top: 0.6mm; text-transform: uppercase; }
+  .skills dt { margin-top: 2.2mm; font-size: 7pt; color: var(--muted); }
+  .skills dt:first-child { margin-top: 0; }
+  .skills dd { font-size: 8.8pt; font-weight: 400; }
+  .plain li { list-style: none; margin-bottom: 1.2mm; font-size: 8.6pt; }
+  .plain li b { font-weight: 400; }
+  .plain li span { color: var(--muted); }
+
+  .lead { font-size: 9.6pt; }
+  .lead strong { font-weight: 500; }
+  .item + .item { margin-top: 3mm; }
+  .period { font-size: 7.2pt; color: var(--accent); letter-spacing: 0.2pt; }
+  .item h3 { margin-top: 0.6mm; font-size: 10.5pt; font-weight: 500; }
+  .item h3 span { font-weight: 400; color: var(--accent); }
+  .item p, .item li { font-size: 9pt; color: var(--muted); }
+  .item ul { margin-top: 1.2mm; padding-left: 4mm; }
+  .item li { margin-bottom: 0.6mm; }
+  .item li::marker { color: var(--accent); }
+  .stack { margin-top: 1.2mm; font-size: 7.2pt; color: var(--fg); }
+  .project { display: grid; grid-template-columns: 1fr auto; column-gap: 4mm; }
+  .project + .project { margin-top: 2.2mm; }
+  .project h3 { font-size: 9.8pt; font-weight: 500; }
+  .project h3 span { font-weight: 300; color: var(--muted); font-size: 8.6pt; }
+  .project .link { font-size: 7.2pt; color: var(--accent); text-align: right; padding-top: 0.8mm; }
+  .project p { grid-column: 1 / -1; font-size: 8.8pt; color: var(--muted); }
+  .edu .item + .item { margin-top: 2mm; }
+  .edu h3 { font-size: 9.8pt; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+  </div>
+  <p class="logo mono">./GV2027<small id="web"></small></p>
+</header>
+
+<div class="grid">
+  <aside>
+    <section><h2><span class="mono">// 00</span><span data-t="contact"></span></h2><ul class="contact" id="contact"></ul></section>
+    <section><h2><span class="mono">// 05</span><span data-t="skills"></span></h2><dl class="skills" id="skills"></dl></section>
+    <section><h2><span class="mono">// 06</span><span data-t="languages"></span></h2><ul class="plain" id="languages"></ul></section>
+    <section><h2><span class="mono">// 07</span><span data-t="certs"></span></h2><ul class="plain" id="certs"></ul></section>
+  </aside>
+
+  <main>
+    <section><h2><span class="mono">// 01</span><span data-t="profile"></span></h2><p class="lead" id="profile"></p></section>
+    <section><h2><span class="mono">// 02</span><span data-t="experience"></span></h2><div id="experience"></div></section>
+    <section><h2><span class="mono">// 03</span><span data-t="projects"></span></h2><div id="projects"></div></section>
+    <section class="edu"><h2><span class="mono">// 04</span><span data-t="education"></span></h2><div id="education"></div></section>
+  </main>
+</div>
+
+<script>
+const L = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
+const T = (v) => (typeof v === 'string' ? v : v[L]);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const cv = {
+  name: 'Guillem Vila.',
+  role: { es: 'Frontend Developer <span>·</span> Barcelona', en: 'Frontend Developer <span>·</span> Barcelona, Spain' },
+  web: 'portfoliogv2024.vercel.app',
+  labels: {
+    contact: { es: 'Contacto', en: 'Contact' }, skills: { es: 'Stack', en: 'Stack' },
+    languages: { es: 'Idiomas', en: 'Languages' }, certs: { es: 'Certificados', en: 'Certificates' },
+    profile: { es: 'Perfil', en: 'Profile' }, experience: { es: 'Experiencia', en: 'Experience' },
+    projects: { es: 'Proyectos', en: 'Projects' }, education: { es: 'Formación', en: 'Education' },
+  },
+  contact: [
+    ['Tel', '+34 608 63 53 81', 'tel:+34608635381'],
+    ['Email', 'guillemvilapamies@gmail.com', 'mailto:guillemvilapamies@gmail.com'],
+    ['Web', 'portfoliogv2024.vercel.app', 'https://portfoliogv2024.vercel.app'],
+    ['GitHub', 'github.com/Vila99', 'https://github.com/Vila99'],
+    ['LinkedIn', 'linkedin.com/in/guillem-vila-pàmies', 'https://www.linkedin.com/in/guillem-vila-p%C3%A0mies-738518307/'],
+  ],
+  profile: {
+    es: 'Frontend Developer en <strong>OKTICS</strong> desde febrero de 2025: diseño las interfaces de la plataforma y las llevo al código, y en el día a día también desarrollo backend sobre .NET. <strong>Graduado en Multimedia (UOC)</strong>, donde diseño y programación van de la mano; mi paso previo por ADE me ayuda a entender qué necesita el negocio detrás de cada pantalla.',
+    en: 'Frontend Developer at <strong>OKTICS</strong> since February 2025: I design the platform’s interfaces and bring them into code, and day to day I also build backend features on .NET. <strong>Multimedia graduate (UOC)</strong>, where design and programming go hand in hand; my earlier business degree helps me understand what the business needs behind every screen.',
+  },
+  experience: [
+    {
+      period: { es: 'FEB 2025 → ACTUALIDAD', en: 'FEB 2025 → PRESENT' },
+      title: 'Frontend Developer', org: 'OKTICS',
+      bullets: [
+        { es: 'Ideación y diseño de las interfaces de la plataforma y su implementación en el código.', en: 'Ideation and design of the platform’s interfaces and their implementation in code.' },
+        { es: 'Rediseño de la plataforma desde mi llegada.', en: 'Redesign of the platform since I joined.' },
+        { es: 'Desarrollo frontend y backend sobre .NET, de punta a punta.', en: 'End-to-end frontend and backend development on .NET.' },
+      ],
+      stack: 'C# · .NET · JavaScript · HTML · CSS · Visual Studio',
+    },
+    {
+      period: { es: '2019 → 2021', en: '2019 → 2021' },
+      title: 'Customer Service', org: 'Nespresso',
+      bullets: [{ es: 'Atención al cliente y comunicación.', en: 'Customer care and communication.' }],
+    },
+  ],
+  projects: [
+    { name: 'Espai Lila', note: { es: 'Institut Català de la Salut', en: 'Catalan Health Institute' }, link: 'wsm.ics.gencat.cat/elila',
+      text: { es: 'Plataforma para formar y sensibilizar sobre la inclusión LGTBI en los hospitales de Catalunya. HTML, CSS y JavaScript.', en: 'Platform for LGBTI-inclusion training and awareness in Catalan hospitals. HTML, CSS and JavaScript.' } },
+    { name: 'TAINA', note: { es: 'en desarrollo', en: 'in development' }, link: 'taina.es',
+      text: { es: 'Plataforma para que los centros educativos publiquen los proyectos de su alumnado, con retos de empresas. Next.js.', en: 'Platform for schools to publish their students’ projects, with company challenges. Next.js.' } },
+    { name: 'MTG Analyzer', note: { es: 'personal', en: 'personal' }, link: 'github.com/Vila99/MTG-ANALYZER',
+      text: { es: 'Analizador de mazos Commander: curva de maná, combos, simulación de 10.000 partidas y estrategia con IA. Python y Claude API.', en: 'Commander deck analyzer: mana curve, combos, 10,000-game simulation and AI strategy. Python and Claude API.' } },
+    { name: 'PESCII ><(((°>', mono: true, note: { es: 'personal', en: 'personal' }, link: 'github.com/Vila99/PESCII',
+      text: { es: 'Pecera ASCII: juego de cuidado en el navegador con diario, bestiario y guardado exportable. TypeScript.', en: 'ASCII fish tank: a browser care game with a diary, bestiary and exportable saves. TypeScript.' } },
+  ],
+  education: [
+    { period: '2022 → 2026', title: { es: 'Grado en Multimedia', en: 'BSc in Multimedia' }, org: 'UOC', text: { es: 'Diseño de interfaces y programación web.', en: 'Interface design and web programming.' } },
+    { period: '2017 → 2021', title: { es: 'Grado en ADE', en: 'BSc in Business Administration' }, org: 'Universitat de Barcelona' },
+    { period: '2015 → 2017', title: { es: 'Bachillerato', en: 'Baccalaureate' }, org: 'Col·legi Sant Miquel' },
+  ],
+  skills: [
+    ['Frontend', 'HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind'],
+    ['Backend', 'C# · .NET · Node.js · Python · SQL'],
+    [{ es: 'Herramientas', en: 'Tools' }, 'UI / UX · Git · Visual Studio · VS Code'],
+  ],
+  languages: [
+    [{ es: 'Catalán', en: 'Catalan' }, { es: 'nativo', en: 'native' }],
+    [{ es: 'Español', en: 'Spanish' }, { es: 'nativo', en: 'native' }],
+    [{ es: 'Inglés', en: 'English' }, { es: 'intermedio', en: 'intermediate' }],
+  ],
+  certs: {
+    intro: { es: 'Mastermind Academy · 2024', en: 'Mastermind Academy · 2024' },
+    items: ['Frontend Web', 'React y Next.js', 'Node.js', 'Bootstrap', 'HTML, CSS y JavaScript'],
+  },
+};
+
+document.documentElement.lang = L;
+document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = T(cv.labels[el.dataset.t])));
+document.getElementById('name').textContent = cv.name;
+document.getElementById('role').innerHTML = T(cv.role);
+document.getElementById('web').textContent = cv.web;
+document.getElementById('contact').innerHTML = cv.contact
+  .map(([k, v, href]) => `<li><span class="mono">${k}</span><a href="${href}">${esc(v)}</a></li>`).join('');
+document.getElementById('profile').innerHTML = T(cv.profile);
+document.getElementById('experience').innerHTML = cv.experience.map((e) => `
+  <div class="item">
+    <p class="period mono">${T(e.period)}</p>
+    <h3>${e.title} <span>· ${e.org}</span></h3>
+    <ul>${e.bullets.map((b) => `<li>${T(b)}</li>`).join('')}</ul>
+    ${e.stack ? `<p class="stack mono">${e.stack}</p>` : ''}
+  </div>`).join('');
+document.getElementById('projects').innerHTML = cv.projects.map((p) => `
+  <div class="project">
+    <h3${p.mono ? ' class="mono"' : ''}>${esc(p.name)} <span>· ${T(p.note)}</span></h3>
+    <a class="link mono" href="https://${p.link}">${p.link} ↗</a>
+    <p>${T(p.text)}</p>
+  </div>`).join('');
+document.getElementById('education').innerHTML = cv.education.map((e) => `
+  <div class="item">
+    <p class="period mono">${e.period}</p>
+    <h3>${T(e.title)} <span>· ${e.org}</span></h3>
+    ${e.text ? `<p>${T(e.text)}</p>` : ''}
+  </div>`).join('');
+document.getElementById('skills').innerHTML = cv.skills
+  .map(([k, v]) => `<dt class="mono">${T(k).toUpperCase()}</dt><dd>${v}</dd>`).join('');
+document.getElementById('languages').innerHTML = cv.languages
+  .map(([k, v]) => `<li><b>${T(k)}</b> <span>· ${T(v)}</span></li>`).join('');
+document.getElementById('certs').innerHTML = `<li><span>${T(cv.certs.intro)}</span></li>` +
+  cv.certs.items.map((c) => `<li><b>${L === 'en' ? c.replace(' y ', ' & ') : c}</b></li>`).join('');
+</script>
+</body>
+</html>
