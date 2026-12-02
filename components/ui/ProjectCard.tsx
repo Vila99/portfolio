@@ -46,7 +46,7 @@ function Links({ project, dict }: { project: Project; dict: Dictionary }) {
 
 export function ProjectCard({ project, locale, dict }: { project: Project; locale: Locale; dict: Dictionary }) {
   const title = (
-    <h3 className={`text-2xl font-medium ${project.monoTitle ? 'font-mono' : ''} ${project.variant === 'featured' ? 'md:text-3xl' : ''}`}>
+    <h3 className={['text-2xl font-medium', project.monoTitle && 'font-mono', project.variant === 'featured' && 'md:text-3xl'].filter(Boolean).join(' ')}>
       {project.name}
     </h3>
   );

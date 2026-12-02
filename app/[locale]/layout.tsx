@@ -71,7 +71,7 @@ export default async function LocaleLayout({
           <Header locale={locale} dict={dict} />
           {children}
           <Footer locale={locale} dict={dict} />
-          <ConsoleGreeting />
+          <ConsoleGreeting greeting={dict.console.greeting} />
         </Providers>
       </body>
     </html>

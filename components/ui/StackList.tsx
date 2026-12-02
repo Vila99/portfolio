@@ -7,7 +7,7 @@ import { TbBrandCSharp, TbBrandVisualStudio } from 'react-icons/tb';
 import type { StackItem } from '@/content/types';
 import { Chip } from './Chip';
 
-export const STACK: Record<StackItem, { label: string; icon?: IconType }> = {
+const STACK: Record<StackItem, { label: string; icon?: IconType }> = {
   html: { label: 'HTML', icon: SiHtml5 },
   css: { label: 'CSS', icon: SiCss },
   javascript: { label: 'JavaScript', icon: SiJavascript },

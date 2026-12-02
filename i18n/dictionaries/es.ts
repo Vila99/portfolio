@@ -1,4 +1,3 @@
-import { notFoundStrings } from './not-found';
 const es = {
   meta: {
     title: 'Guillem Vila — Frontend Developer',
@@ -54,6 +53,7 @@ const es = {
     text: '¿Tienes un proyecto o una propuesta? Escríbeme y te respondo.',
     cv: 'Descargar CV ↓',
   },
+  console: { greeting: '¿Curioseando el código?' },
   footer: {
     tagline: 'Frontend Developer. Diseño y código en el mismo sitio.',
     sections: '// secciones',
@@ -65,7 +65,6 @@ const es = {
     updated: 'última actualización',
     backToTop: 'cd .. ↑ volver arriba',
   },
-  notFound: notFoundStrings.es,
 };
 
 export default es;

@@ -1,5 +1,4 @@
 import type { Dictionary } from './es';
-import { notFoundStrings } from './not-found';
 
 const en: Dictionary = {
   meta: {
@@ -56,6 +55,7 @@ const en: Dictionary = {
     text: 'Got a project or an offer? Write to me and I’ll get back to you.',
     cv: 'Download CV ↓',
   },
+  console: { greeting: 'Poking around the code?' },
   footer: {
     tagline: 'Frontend Developer. Design and code in one place.',
     sections: '// sections',
@@ -67,7 +67,6 @@ const en: Dictionary = {
     updated: 'last updated',
     backToTop: 'cd .. ↑ back to top',
   },
-  notFound: notFoundStrings.en,
 };
 
 export default en;
