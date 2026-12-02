@@ -15,4 +15,14 @@ describe('pickLocale', () => {
     expect(pickLocale(undefined, 'de-DE,de;q=0.9')).toBe('es');
     expect(pickLocale(undefined, null)).toBe('es');
   });
+  it('treats q=0 as not acceptable', () => {
+    expect(pickLocale(undefined, 'fr,en;q=0')).toBe('es');
+  });
+  it('tolerates whitespace and case around q', () => {
+    expect(pickLocale(undefined, 'en; q=0.9, es; q=0.8')).toBe('en');
+    expect(pickLocale(undefined, 'es;Q=0.5, en;Q=0.9')).toBe('en');
+  });
+  it('treats malformed q as not acceptable', () => {
+    expect(pickLocale(undefined, 'en;q=abc,es;q=0.5')).toBe('es');
+  });
 });
