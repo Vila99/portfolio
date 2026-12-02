@@ -1,9 +1,11 @@
-import { Hero } from '@/components/sections/Hero';
+import { notFound } from 'next/navigation';
+import { About } from '@/components/sections/About';
+import { Contact } from '@/components/sections/Contact';
 import { Experience } from '@/components/sections/Experience';
+import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
-import { notFound } from 'next/navigation';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,8 +17,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Hero locale={locale} dict={dict} />
       <Experience locale={locale} dict={dict} />
       <Projects locale={locale} dict={dict} />
-      <section id="about" className="min-h-screen" />
-      <section id="contact" className="min-h-screen" />
+      <About locale={locale} dict={dict} />
+      <Contact locale={locale} dict={dict} />
     </main>
   );
 }
