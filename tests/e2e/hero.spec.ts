@@ -10,11 +10,17 @@ test('typewriter ends on the full name', async ({ page }) => {
   await expect(page.getByTestId('typewriter')).toHaveText('Soy Guillem Vila.', { timeout: 8000 });
 });
 
-test('reduced motion shows the final text immediately', async ({ browser }) => {
+test('reduced motion keeps typing and caret blink but stops displacement', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/en');
-  await expect(page.getByTestId('typewriter')).toHaveText("I'm Guillem Vila.", { timeout: 1000 });
+  const tw = page.getByTestId('typewriter');
+  await expect(tw).not.toHaveText("I'm Guillem Vila.", { timeout: 500 });
+  await expect(tw).toHaveText("I'm Guillem Vila.", { timeout: 8000 });
+  const caret = await tw.locator('.caret').evaluate((el) => getComputedStyle(el).animationName);
+  expect(caret).toBe('blink');
+  const bob = await page.locator('.bob').first().evaluate((el) => getComputedStyle(el).animationName);
+  expect(bob).toBe('none');
   await ctx.close();
 });
 

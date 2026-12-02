@@ -77,6 +77,6 @@ section[id] { scroll-margin-top: 88px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .caret, .bob { animation: none; }
+  .bob { animation: none; }
   .card:hover { transform: none; }
 }

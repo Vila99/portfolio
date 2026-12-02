@@ -155,7 +155,7 @@ Mismos componentes con los tokens invertidos: `--bg #EDEDED`, `--fg #0A0A0A`, ac
 
 ### Hero
 - `<h1>` con el nombre en el HTML del servidor (accesible y visible para SEO). `Typewriter` es un componente cliente de unas 40 líneas, sin dependencias. Escribe "¡Hola!" (EN: "Hi!"), lo borra y escribe "Soy Guillem Vila." (EN: "I'm Guillem Vila."). El texto animado es `aria-hidden` y el `<h1>` lleva el nombre real.
-- Cursor lila parpadeante. Con `prefers-reduced-motion`, se muestra el texto final sin animar.
+- Cursor lila parpadeante. Con `prefers-reduced-motion` se siguen escribiendo el texto y parpadeando el cursor, porque no desplazan nada en pantalla.
 - Debajo: "Frontend Developer." y la frase "Aprendiendo y mejorando cada día para crear mejores experiencias web."
 - Los botones **CV ↓** (descarga el PDF del idioma activo) y **Ver proyectos →** van en la misma fila, también a 375 px.
 - Indicador `cd ./experiencia ↓` con un ligero rebote.
@@ -214,7 +214,7 @@ Mismos componentes con los tokens invertidos: `--bg #EDEDED`, `--fg #0A0A0A`, ac
 - Botones de solo icono con `aria-label`; iconos decorativos con `aria-hidden`.
 - Objetivos táctiles de al menos 44×44 px.
 - Contraste AA en ambos temas.
-- `prefers-reduced-motion` desactiva la máquina de escribir, el parpadeo, el rebote y el desplazamiento al hover.
+- `prefers-reduced-motion` reduce, no elimina: desactiva el rebote, la elevación de las tarjetas al hover y el desplazamiento suave. La máquina de escribir y el parpadeo del cursor se mantienen.
 - Nada de `<div onClick>` ni de `<button>` dentro de `<a>`.
 
 ## 10. Rendimiento
