@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import { certificates } from '@/content/certificates';
 
 export function CertificatesDialog({
@@ -13,6 +13,7 @@ export function CertificatesDialog({
   closeLabel: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   const close = () => ref.current?.close();
 
   return (
@@ -20,20 +21,20 @@ export function CertificatesDialog({
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className="inline-flex min-h-8 items-center text-accent hover:underline"
+        className="inline-flex min-h-11 items-center text-accent hover:underline"
       >
         {triggerLabel}
       </button>
       <dialog
         ref={ref}
-        aria-labelledby="certificates-title"
+        aria-labelledby={titleId}
         onClick={(e) => {
           if (e.target === ref.current) close();
         }}
         className="m-auto w-[min(1000px,92vw)] max-h-[88dvh] rounded-xl border-2 border-border bg-bg p-0 text-fg backdrop:bg-black/80 [overscroll-behavior:contain]"
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
-          <h3 id="certificates-title" className="text-xl font-medium">{title}</h3>
+          <h3 id={titleId} className="text-xl font-medium">{title}</h3>
           <button
             type="button"
             aria-label={closeLabel}
