@@ -8,11 +8,14 @@ export function useActiveSection(ids: readonly string[]): string | null {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          setActive(entry.target.id === 'top' ? null : entry.target.id);
+        }
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    for (const id of key.split(',')) {
+    for (const id of ['top', ...key.split(',')]) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }

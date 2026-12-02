@@ -15,7 +15,7 @@ export function Contact({ locale, dict }: { locale: Locale; dict: Dictionary }) 
       <div className="flex flex-col items-start gap-5">
         <a
           href={`mailto:${site.email}`}
-          className="border-b-2 border-accent pb-1.5 text-[17px] font-normal [overflow-wrap:anywhere] md:text-2xl"
+          className="inline-flex min-h-11 items-center underline decoration-accent decoration-2 underline-offset-8 text-[17px] font-normal [overflow-wrap:anywhere] md:text-2xl"
         >
           {site.email} →
         </a>

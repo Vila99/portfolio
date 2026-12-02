@@ -22,9 +22,9 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
           </svg>
         </a>
-        <a className="pill pill-ghost" href="#projects">{dict.hero.seeProjects}</a>
+        <a className="pill pill-ghost" href={`/${locale}#projects`}>{dict.hero.seeProjects}</a>
       </div>
-      <a href="#experience" className="bob absolute bottom-9 font-mono text-xs text-muted">{dict.hero.scrollHint}</a>
+      <a href={`/${locale}#experience`} className="bob absolute bottom-5 inline-flex min-h-11 items-center font-mono text-xs text-muted">{dict.hero.scrollHint}</a>
     </section>
   );
 }

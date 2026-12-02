@@ -1,15 +1,17 @@
 'use client';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type { NavItem } from './NavLinks';
 
 export function MobileMenu({
   items,
+  locale,
   menuLabel,
   openLabel,
   closeLabel,
   children,
 }: {
   items: NavItem[];
+  locale: string;
   menuLabel: string;
   openLabel: string;
   closeLabel: string;
@@ -17,6 +19,13 @@ export function MobileMenu({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const close = () => ref.current?.close();
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => ref.current?.close();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   return (
     <>
@@ -55,7 +64,7 @@ export function MobileMenu({
           <ul className="flex flex-col gap-2 text-3xl font-medium uppercase">
             {items.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} onClick={close} className="flex min-h-14 items-center">
+                <a href={`/${locale}#${item.id}`} onClick={close} className="flex min-h-14 items-center">
                   {item.label}
                 </a>
               </li>
