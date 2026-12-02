@@ -35,7 +35,7 @@ export type Project = {
   stack: StackItem[];
   link?: { href: string; kind: ProjectLinkKind };
   repo?: string;
-  image?: { src: string; alt: Localized };
+  image?: { src: string; alt: Localized; width?: number; height?: number };
   client?: Localized;
   status?: 'in-progress';
   variant: 'featured' | 'card' | 'compact';

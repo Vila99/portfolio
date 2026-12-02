@@ -48,7 +48,7 @@ const en: Dictionary = {
   about: {
     title: 'ABOUT ME.',
     lead: 'I move between design and code: I imagine the interface, draw it and build it.',
-    body: "I study Multimedia at UOC, where design and programming go hand in hand — exactly what I do every day at OKTICS. My earlier business degree gives me something useful: understanding what the business needs behind every screen.",
+    body: "I graduated in Multimedia from UOC, where design and programming go hand in hand — exactly what I do every day at OKTICS. My earlier business degree gives me something useful: understanding what the business needs behind every screen.",
   },
   contact: {
     title: 'CONTACT.',

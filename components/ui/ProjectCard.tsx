@@ -6,6 +6,21 @@ import { ExternalLink } from './ExternalLink';
 import { StackList } from './StackList';
 
 function Media({ project, locale, className }: { project: Project; locale: Locale; className: string }) {
+  // Framed variant: whole screenshot at its own aspect ratio, no cropping.
+  if (project.image?.width && project.image.height) {
+    return (
+      <div className={`flex items-center justify-center bg-fg/[0.04] p-5 md:p-8 ${className}`}>
+        <Image
+          src={project.image.src}
+          alt={t(project.image.alt, locale)}
+          width={project.image.width}
+          height={project.image.height}
+          sizes="(min-width: 1024px) 620px, 100vw"
+          className="h-auto w-full rounded-md border border-line"
+        />
+      </div>
+    );
+  }
   if (project.image) {
     return (
       <div className={`relative ${className}`}>
@@ -56,7 +71,7 @@ export function ProjectCard({ project, locale, dict }: { project: Project; local
   if (project.variant === 'featured') {
     return (
       <article className="card grid overflow-hidden md:col-span-2 lg:grid-cols-[3fr_2fr]">
-        <Media project={project} locale={locale} className="min-h-56 lg:min-h-96" />
+        <Media project={project} locale={locale} className="min-h-56" />
         <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
           <p className="font-mono text-xs text-accent">
             {dict.projects.featured}

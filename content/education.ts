@@ -5,7 +5,7 @@ export const education: Education[] = [
     title: { es: 'Grado en Multimedia', en: 'BSc in Multimedia' },
     center: 'UOC',
     start: 2022,
-    end: null,
+    end: 2026,
     note: { es: 'Diseño de interfaces y programación web.', en: 'Interface design and web programming.' },
     highlight: true,
   },

@@ -46,7 +46,7 @@ const es = {
   about: {
     title: 'SOBRE MÍ.',
     lead: 'Me muevo entre el diseño y el código: imagino la interfaz, la dibujo y la construyo.',
-    body: 'Estudio Multimedia en la UOC, donde diseño y programación van de la mano, y es justo lo que hago cada día en OKTICS. Mi paso previo por ADE me da algo útil: entender qué necesita el negocio detrás de cada pantalla.',
+    body: 'Me gradué en Multimedia por la UOC, donde diseño y programación van de la mano, y es justo lo que hago cada día en OKTICS. Mi paso previo por ADE me da algo útil: entender qué necesita el negocio detrás de cada pantalla.',
   },
   contact: {
     title: 'CONTACTO.',

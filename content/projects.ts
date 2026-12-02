@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     slug: 'espai-lila',
     name: 'Espai Lila',
-    image: { src: '/projects/espai-lila.png', alt: { es: 'Portada de Espai Lila con los accesos para profesionales del ICS, juegos interactivos y ciudadanía', en: 'Espai Lila home page with entry points for ICS professionals, interactive games and citizens' } },
+    image: { src: '/projects/espai-lila.png', width: 1427, height: 772, alt: { es: 'Portada de Espai Lila con los accesos para profesionales del ICS, juegos interactivos y ciudadanía', en: 'Espai Lila home page with entry points for ICS professionals, interactive games and citizens' } },
     client: { es: 'INSTITUT CATALÀ DE LA SALUT', en: 'CATALAN HEALTH INSTITUTE' },
     description: {
       es: 'Plataforma de apoyo a los hospitales de Catalunya para formar y sensibilizar sobre la inclusión LGTBI: área para profesionales, juegos interactivos y espacio para la ciudadanía.',
