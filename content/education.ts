@@ -24,7 +24,7 @@ export const education: Education[] = [
     title: { es: 'Grado en ADE', en: 'BSc in Business Administration' },
     center: 'UB',
     start: 2017,
-    end: 2021,
+    end: 2022,
   },
   {
     title: { es: 'Bachillerato', en: 'High school diploma' },
