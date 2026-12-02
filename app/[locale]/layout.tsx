@@ -1,0 +1,21 @@
+import '../globals.css';
+
+export function generateStaticParams() {
+  return [{ locale: 'es' }, { locale: 'en' }];
+}
+export const dynamicParams = false;
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return (
+    <html lang={locale}>
+      <body>{children}</body>
+    </html>
+  );
+}
