@@ -4,11 +4,13 @@ import type { NavItem } from './NavLinks';
 
 export function MobileMenu({
   items,
+  menuLabel,
   openLabel,
   closeLabel,
   children,
 }: {
   items: NavItem[];
+  menuLabel: string;
   openLabel: string;
   closeLabel: string;
   children?: React.ReactNode;
@@ -31,7 +33,7 @@ export function MobileMenu({
       </button>
       <dialog
         ref={ref}
-        aria-label={openLabel}
+        aria-label={menuLabel}
         onClick={(e) => {
           if (e.target === ref.current) close();
         }}

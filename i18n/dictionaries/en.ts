@@ -12,6 +12,8 @@ const en: Dictionary = {
     projects: 'Projects',
     about: 'About',
     contact: 'Contact',
+    main: 'Main',
+    menu: 'Menu',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     language: 'Language',

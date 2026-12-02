@@ -10,6 +10,8 @@ const es = {
     projects: 'Proyectos',
     about: 'Sobre mí',
     contact: 'Contacto',
+    main: 'Principal',
+    menu: 'Menú',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     language: 'Idioma',

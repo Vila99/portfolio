@@ -8,6 +8,7 @@ test.describe('mobile', () => {
     await page.getByRole('button', { name: 'Abrir menú' }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Menú', exact: true })).toBeVisible();
     await dialog.getByRole('link', { name: 'Proyectos' }).click();
     await expect(dialog).toBeHidden();
     await expect(page).toHaveURL(/#projects$/);
