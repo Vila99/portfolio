@@ -1,18 +1,26 @@
-Link: [Portfolio Lanzado en Vercel](https://portfoliogv2024.vercel.app)
+# Guillem Vila — Portfolio
 
-# ¡Hola! 👋 Soy [Guillem Vila]
+Frontend Developer en OKTICS. Portfolio personal en castellano e inglés.
 
-🎓 **Estudiante de Multimedia**  
-Actualmente cursando estudios en la UOC, con una base sólida en Administración de Empresas (Universitat de Barcelona) y experiencia previa en trading.
+**Web:** https://portfoliogv2024.vercel.app
 
-💻 **Enfoque en Programación y Edición de Contenidos**  
-Después de cinco años en el mundo de ADE, decidí seguir mi verdadera pasión por la tecnología y los medios digitales. Estoy buscando mi primer trabajo como **Junior en Frontend**, donde puedo aplicar mis habilidades y seguir aprendiendo.
+## Stack
 
-🚀 **Busco crecer en el sector del desarrollo web**, explorando áreas como Frontend, UI Designer, y mucho más.  
-Mi enfoque está en el aprendizaje continuo y la creación de proyectos innovadores.
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vercel
 
-📫 **Contacto**: [gvilapamies@gmail.com]
+## Editar el contenido
 
----
+Todo el contenido está en `content/` (experiencia, formación, proyectos, skills, certificados) y los textos de la interfaz en `i18n/dictionaries/`. Cada texto tiene versión `es` y `en`.
 
-"Siempre en busca de nuevas oportunidades para aprender y crecer en el sector tecnológico."
+- Nuevo proyecto: añade un objeto a `content/projects.ts` y su captura en `public/projects/`.
+- Nuevo CV: sustituye `public/cv/guillem-vila-cv-es.pdf` y `-en.pdf`.
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # tests unitarios (Vitest)
+npm run test:e2e   # tests end-to-end (Playwright)
+npm run lint && npm run typecheck
+```
