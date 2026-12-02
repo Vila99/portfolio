@@ -74,9 +74,3 @@ section[id] { scroll-margin-top: 88px; }
 
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes bob { 50% { transform: translateY(6px); } }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .bob { animation: none; }
-  .card:hover { transform: none; }
-}

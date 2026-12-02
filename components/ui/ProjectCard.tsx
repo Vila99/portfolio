@@ -14,7 +14,7 @@ function Media({ project, locale, className }: { project: Project; locale: Local
           alt={t(project.image.alt, locale)}
           fill
           sizes="(min-width: 1024px) 700px, 100vw"
-          className="object-cover"
+          className="object-cover object-top"
         />
       </div>
     );

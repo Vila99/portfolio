@@ -10,7 +10,7 @@ test('typewriter ends on the full name', async ({ page }) => {
   await expect(page.getByTestId('typewriter')).toHaveText('Soy Guillem Vila.', { timeout: 8000 });
 });
 
-test('reduced motion keeps typing and caret blink but stops displacement', async ({ browser }) => {
+test('animations run even with reduced motion (owner choice)', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto('/en');
@@ -20,7 +20,7 @@ test('reduced motion keeps typing and caret blink but stops displacement', async
   const caret = await tw.locator('.caret').evaluate((el) => getComputedStyle(el).animationName);
   expect(caret).toBe('blink');
   const bob = await page.locator('.bob').first().evaluate((el) => getComputedStyle(el).animationName);
-  expect(bob).toBe('none');
+  expect(bob).toBe('bob');
   await ctx.close();
 });
 

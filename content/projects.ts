@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     slug: 'espai-lila',
     name: 'Espai Lila',
+    image: { src: '/projects/espai-lila.png', alt: { es: 'Portada de Espai Lila con los accesos para profesionales del ICS, juegos interactivos y ciudadanía', en: 'Espai Lila home page with entry points for ICS professionals, interactive games and citizens' } },
     client: { es: 'INSTITUT CATALÀ DE LA SALUT', en: 'CATALAN HEALTH INSTITUTE' },
     description: {
       es: 'Plataforma de apoyo a los hospitales de Catalunya para formar y sensibilizar sobre la inclusión LGTBI: área para profesionales, juegos interactivos y espacio para la ciudadanía.',
@@ -16,6 +17,7 @@ export const projects: Project[] = [
   {
     slug: 'taina',
     name: 'TAINA',
+    image: { src: '/projects/taina.png', alt: { es: 'Portada de TAINA: «El talent que es crea a les aules», con un grupo de estudiantes trabajando', en: 'TAINA home page: “El talent que es crea a les aules”, with a group of students working' } },
     status: 'in-progress',
     description: {
       es: 'Plataforma para que los centros educativos publiquen y den visibilidad a los proyectos de su alumnado, con retos abiertos de empresas.',
@@ -28,6 +30,7 @@ export const projects: Project[] = [
   {
     slug: 'mtg-analyzer',
     name: 'MTG Analyzer',
+    image: { src: '/projects/mtg-analyzer.png', alt: { es: 'Portada de MTG Analyzer con un análisis de ejemplo del mazo Tom Bombadil', en: 'MTG Analyzer home page showing a sample analysis of a Tom Bombadil deck' } },
     description: {
       es: 'Analizador de mazos Commander: curva de maná, combos, simulación de 10.000 partidas y estrategia generada con IA.',
       en: 'Commander deck analyzer: mana curve, combos, 10,000-game simulation and AI-generated strategy.',
