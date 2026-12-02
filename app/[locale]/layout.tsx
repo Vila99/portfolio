@@ -1,8 +1,11 @@
+import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Poppins } from 'next/font/google';
 import { notFound } from 'next/navigation';
+import { ConsoleGreeting } from '@/components/layout/ConsoleGreeting';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Providers } from '@/components/layout/Providers';
+import { site } from '@/content/site';
 import { isLocale, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import '../globals.css';
@@ -14,6 +17,35 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return {
+    metadataBase: new URL(site.url),
+    title: dict.meta.title,
+    description: dict.meta.description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { es: '/es', en: '/en', 'x-default': '/es' },
+    },
+    openGraph: {
+      title: dict.meta.title,
+      description: dict.meta.description,
+      url: `/${locale}`,
+      siteName: site.name,
+      locale: locale === 'es' ? 'es_ES' : 'en_US',
+      type: 'website',
+    },
+    twitter: { card: 'summary_large_image', title: dict.meta.title, description: dict.meta.description },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: '#000000',
+  colorScheme: 'dark light',
+};
 
 export default async function LocaleLayout({
   children,
@@ -39,6 +71,7 @@ export default async function LocaleLayout({
           <Header locale={locale} dict={dict} />
           {children}
           <Footer locale={locale} dict={dict} />
+          <ConsoleGreeting />
         </Providers>
       </body>
     </html>
