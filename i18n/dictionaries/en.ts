@@ -1,4 +1,5 @@
 import type { Dictionary } from './es';
+import { notFoundStrings } from './not-found';
 
 const en: Dictionary = {
   meta: {
@@ -66,10 +67,7 @@ const en: Dictionary = {
     updated: 'last updated',
     backToTop: 'cd .. ↑ back to top',
   },
-  notFound: {
-    message: 'No such file or directory',
-    home: 'cd ~ (back home)',
-  },
+  notFound: notFoundStrings.en,
 };
 
 export default en;

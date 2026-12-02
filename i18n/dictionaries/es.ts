@@ -1,3 +1,4 @@
+import { notFoundStrings } from './not-found';
 const es = {
   meta: {
     title: 'Guillem Vila — Frontend Developer',
@@ -64,10 +65,7 @@ const es = {
     updated: 'última actualización',
     backToTop: 'cd .. ↑ volver arriba',
   },
-  notFound: {
-    message: 'No such file or directory',
-    home: 'cd ~ (volver al inicio)',
-  },
+  notFound: notFoundStrings.es,
 };
 
 export default es;

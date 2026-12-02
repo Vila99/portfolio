@@ -18,3 +18,10 @@ test('unknown path shows the terminal 404', async ({ page }) => {
   await expect(page.getByText('No such file or directory')).toBeVisible();
   await expect(page.getByRole('link', { name: /cd ~/ })).toHaveAttribute('href', '/es');
 });
+
+test('english 404 is localized', async ({ page }) => {
+  const res = await page.goto('/en/nope');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByText('No such file or directory')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'cd ~ (back home)' })).toHaveAttribute('href', '/en');
+});
