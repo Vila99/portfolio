@@ -1,12 +1,20 @@
-import { site } from '@/content/site';
+import { Hero } from '@/components/sections/Hero';
+import { isLocale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
+import { notFound } from 'next/navigation';
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = getDictionary(locale);
+
   return (
     <main id="main" className="mx-auto max-w-[1200px] px-5 md:px-10">
-      <h1 id="top">Guillem Vila</h1>
-      {site.sections.map((id) => (
-        <section key={id} id={id} className="min-h-screen" />
-      ))}
+      <Hero locale={locale} dict={dict} />
+      <section id="experience" className="min-h-screen" />
+      <section id="projects" className="min-h-screen" />
+      <section id="about" className="min-h-screen" />
+      <section id="contact" className="min-h-screen" />
     </main>
   );
 }
