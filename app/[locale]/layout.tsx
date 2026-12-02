@@ -1,7 +1,9 @@
+import { notFound } from 'next/navigation';
+import { isLocale, locales } from '@/i18n/config';
 import '../globals.css';
 
 export function generateStaticParams() {
-  return [{ locale: 'es' }, { locale: 'en' }];
+  return locales.map((locale) => ({ locale }));
 }
 export const dynamicParams = false;
 
@@ -13,8 +15,9 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
